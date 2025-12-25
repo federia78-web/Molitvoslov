@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Molitvoslov - Preghiere Ortodosse in Italiano">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA3UlEQVR4nO2WQQ6DMAxE/SOnhw7H4P4cg0uAuBQJVaLEjokqtSv1SZFQ7fG8JE4AXl7/DgPQA0fgBJwBBzSRgAMw5fF5nTNwWEoApkGJOQETsK0lAGMGf8rjWxIwZPDHPL4lAX0GP+TxawnoM/g+j68loM3guzz+kIB7Bj/m8c0E3IwCh2oCTMbvJKASAG9AJQDegEoAvAGVAHgD/g3gGLr1BtR6A2q9AbXegFpvQK03oNYbUOsNqPUG1HoDar0Btd6AWm9ArTeg1htQ6w2o9QbUegP+eQNuAC8v4AU+AfbWDv7wFQAAAABJRU5ErkJggg==">
+    <title>Molitvoslov - Preghiere Ortodosse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #8b4513;
+            --text-color: #2c3e50;
+            --bg-color: #f5f5f0;
+            --card-bg: #ffffff;
+            --border-color: #d4af37;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding-bottom: 60px;
+        }
+
+        body.dark-mode {
+            --text-color: #e8e8e8;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --primary-color: #4a5f7f;
+            --secondary-color: #5a6f8f;
+            --border-color: #8b7355;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        button {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .categories {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .category {
+            background: var(--card-bg);
+            border-left: 4px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .category-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.1));
+            transition: background 0.3s;
+        }
+
+        .category-header:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .category-header h2 {
+            font-size: 1.3rem;
+            font-weight: normal;
+            color: var(--accent-color);
+        }
+
+        .expand-icon {
+            transition: transform 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .category.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .prayers-list {
+            display: none;
+            padding: 0;
+        }
+
+        .category.expanded .prayers-list {
+            display: block;
+        }
+
+        .prayer-item {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .prayer-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .prayer-title {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prayer-title h3 {
+            font-size: 1.1rem;
+            font-weight: normal;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .prayer-content {
+            display: none;
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .prayer-item.expanded .prayer-content {
+            display: block;
+        }
+
+        .prayer-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            white-space: pre-line;
+            text-align: justify;
+        }
+
+        .prayer-text em {
+            font-style: italic;
+            color: var(--accent-color);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .close-modal {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            button {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .category-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .prayer-text {
+                font-size: 1rem;
+            }
+        }
+
+        .install-prompt {
+            display: none;
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 999;
+            max-width: 90%;
+        }
+
+        .install-prompt.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>✝ Molitvoslov</h1>
+            <div class="controls">
+                <button id="favorites-btn" title="Preferiti">★</button>
+                <button id="dark-mode-btn" title="Modalità notturna">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Cerca preghiere...">
+    </div>
+
+    <main class="categories" id="categories-container">
+        <div class="loading">Caricamento preghiere...</div>
+    </main>
+
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content">
+            <h2>Preghiere Preferite</h2>
+            <div id="favorites-list"></div>
+            <button class="close-modal">Chiudi</button>
+        </div>
+    </div>
+
+    <div class="install-prompt" id="install-prompt">
+        <p>Installa l'app per accedere offline alle preghiere</p>
+        <button style="margin-top: 0.5rem; background: white; color: var(--accent-color);">Installa</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

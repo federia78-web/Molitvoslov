@@ -1,0 +1,27 @@
+{
+    "name": "Molitvoslov - Preghiere Ortodosse",
+    "short_name": "Molitvoslov",
+    "description": "Raccolta di preghiere ortodosse in italiano dal Molitvoslov russo",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#f5f5f0",
+    "theme_color": "#2c3e50",
+    "orientation": "portrait",
+    "scope": "/",
+    "lang": "it",
+    "categories": ["lifestyle", "religion"],
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
